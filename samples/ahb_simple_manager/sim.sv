@@ -35,7 +35,8 @@ module sim;
 
   renode_ahb_if #(
     .AddressWidth(32),
-    .DataWidth(32)
+    .DataWidth(32),
+    .BusEndianness(renode_ahb_pkg::LittleEndian)
   ) ahb (
     clk
   );
