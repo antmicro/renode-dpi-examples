@@ -83,7 +83,11 @@ module ahb_manager_synth
           if (HREADY) begin
             HSIZE <= Byte8Bit;
             HADDR <= 32'h1000 + {27'b0, transfer_index};
+`ifdef BUS_ENDIANNESS_BE32
+            HWDATA <= (32'h12 + {27'b0, transfer_index}) << ((3 - transfer_index) * 5'd8);
+`else
             HWDATA <= (32'h12 + {27'b0, transfer_index}) << (transfer_index * 5'd8);
+`endif
             HWRITE <= Write;
             HTRANS <= NonSequential;
             @(posedge HCLK);
@@ -100,7 +104,11 @@ module ahb_manager_synth
           if (HREADY) begin
             HSIZE <= HalfWord16Bit;
             HADDR <= 32'h1004+ {27'b0, transfer_index * 5'd2};
+`ifdef BUS_ENDIANNESS_BE32
+            HWDATA <= (32'h3456 + {27'b0, transfer_index}) << ((1 - transfer_index) * 5'd16);
+`else
             HWDATA <= (32'h3456 + {27'b0, transfer_index}) << (transfer_index * 5'd16);
+`endif
             HWRITE <= Write;
             HTRANS <= NonSequential;
             @(posedge HCLK);

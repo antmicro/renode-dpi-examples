@@ -169,6 +169,14 @@ jobs:
           - directory_name: ahb_mem
           - directory_name: ahb_dma
           - directory_name: ahb_simple_manager
+            # Little Endian
+            custom_cmake_args: -DBUS_ENDIANNESS=BUS_ENDIANNESS_LE
+          - directory_name: ahb_simple_manager
+            # Byte-invariant Little Endian
+            custom_cmake_args: -DBUS_ENDIANNESS=BUS_ENDIANNESS_BE8
+          - directory_name: ahb_simple_manager
+            # Word-invariant Little Endian
+            custom_cmake_args: -DBUS_ENDIANNESS=BUS_ENDIANNESS_BE32
           - directory_name: gpio_repeater
           - directory_name: no_interconnect
           - directory_name: no_interconnect_zynqmp
